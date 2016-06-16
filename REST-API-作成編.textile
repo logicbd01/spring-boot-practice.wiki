@@ -1,0 +1,36 @@
+- オンライン(Web - REST)
+> ドメイン(モデル)
+@Entityアノテーションをつける
+ただのBean
+各フィールドにはバリデーションのアノテーションを付与
+その他のアノテーションはHibernate準拠(@idとか@GeneratedValueとか)
+> リポジトリ(モデルのリスト)
+JpaRepositoryを継承してinterfaceを作成する
+中身は実装しなくてもよいらしい
+> サービス(ビジネスロジック)
+@TransactionalアノテーションはSpringのものを使用する
+使用するリポジトリをDIする
+> コントローラ
+@Controllerでコントローラになる (HTTPリクエスト受付)
+@RestControllerでメソッドの戻り値をシリアライズしたものがHTTPレスポンスのボディになる
+@RequestMapping("パス")で、パスのマッピングをする
+使用するサービスをDIする
+@RequestMapping(method = RequestMethod.xxx)でリクエストメソッドのマッピング
+{
+GETの場合
+@RequestMapping(method = RequestMethod.GET)
+POSTの場合
+@RequestMapping(method = RequestMethod.POST)
+DELETEの場合 (+マッピングしたパスより下部分をパラメータとして取得する場合)
+@RequestMapping(value = "{パラメータ名}", method = RequestMethod.DELETE)
+}
+@ResponseStatus(HttpStatus.xxx)でレスポンスステータスの指定
+URLパラメータをメソッドで使用にはメソッド引数の宣言部分に@PathVariable("@RequestMappingで取得したパラメータ名")をつける
+例えば、「public void deleteBookmarks(@PathVariable("id") Long id) {}」
+POSTパラメータをメソッドで使用するにはメソッド引数の宣言部分に@RequestBodyをつける
+例えば、「public Bookmark postBookmarks(@RequestBody Bookmark bookmark) {}」
+入力チェックはドメインクラスにアノテーションでバリデータを指定。コントローラクラスのメソッド引数宣言部分で@Validatedをつける
+例えば、「public Bookmark postBookmarks(@Validated @RequestBody Bookmark bookmark) {}」
+> アプリケーションエントリポイント (mainメソッド)
+@EnableConfigurationをつける (@SoringBootApplication = @Configration + @EnableConfigration + @ComponentScan の意味なのでこっちでもOK)
+mainメソッドは「SpringApplication.run(クラス名.class, メソッド引数のargs)」
