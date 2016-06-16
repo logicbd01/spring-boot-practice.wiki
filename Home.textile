@@ -1,0 +1,113 @@
+/* SpringBoot開発 */
+- 開発環境
+> JDKのインストール
+環境変数「JAVA_HOME」をシステム環境変数に追加する
+> STS
+以下からダウンロード
+https://spring.io/tools
+> 日本語化 (http://little-braver.com/824/)
+pleadesをダウンロード (STSはMarsベースなのでMars版Java32bit standardをダウンロード)
+解凍
+features, pluginsフォルダ内のファイルをSTSの同じフォルダにコピー
+STS.iniファイルの最終行に以下のを追記
+-javaagent:./plugins/jp.sourceforge.mergedoc.pleiades/pleiades.jar
+
+- 作り方
+- オンライン(Web - REST)
+=> springboot.memo.02.txt
+- オンライン(Web - 画面)
+> ドメイン
+> リポジトリ
+> サービス
+まではRESTと同じ
+> コントローラ
+画面返却は@Controllerを使う
+setUpメソッドでフォームクラスの初期化をする
+メソッド引数Modelに画面に返却する内容をaddAttributeメソッドで設定する
+各メソッドの戻り値で遷移先を指定する
+処理順はPRG(POST-Redirect-GET)パターンで処理する
+- JAR作成から実行
+Eclipseでプロジェクト選択 -> Run As -> Maven Install -> targetフォルダ配下に出力される
+(Mavenでエラーが起きる場合は、Eclipse -> Windwow -> Preference -> Java -> Installed JREs でJDKへのパスが設定されているかを確認。JREだとNG)
+できたものは、「java -jar 作成したJARファイルパス」で実行できる
+- 開発時と本番時の環境差分を指定して実行
+application-xxx.ymlを環境ごとに作成して、実行時に切り替えることができる
+以下、URL参照
+http://qiita.com/NewGyu/items/d51f527c7199b746c6b6
+- バッチ
+
+/* 参考資料 */
+- SlideShare
+> Tips トランザクションとかの考え方
+http://www.slideshare.net/shintanimoto/spring-boot10
+> チートシート
+http://qiita.com/uzresk/items/31a4585f7828c4a9334f
+> 入門 (STS版)
+http://hiranoon.hatenablog.com/entry/2015/12/30/111829
+> 入門 (Maven版)
+http://hiranoon.hatenablog.com/entry/2015/12/30/160514
+> サンプルアプリ
+http://ksby.hatenablog.com/entry/2015/04/06/001400
+> ハンズオン (内容がちょっと古い?)
+http://www.slideshare.net/makingx/grails-30-spring-boot
+=> はまる箇所は以下参照
+https://github.com/making/hajiboot-samples
+=> HotReloadとかの情報はこっちの方が新しいかも (spring-boot-devtools)
+http://qiita.com/IsaoTakahashi/items/f99d5f761d1d4190860d
+> JavaでのREST API概要
+http://terasolunaorg.github.io/guideline/1.0.x/ja/ArchitectureInDetail/REST.html
+
+/* memo */
+- REST API の Same Origin Policy 制限
+> Cross-Origin Resource Sharing 設定をするFilterを追加する
+新しいバージョンなら@CrossOriginが使えるらしい(でも、バグがあるらしい)
+- O/Rマッパー
+> Spring Data JPA
+> 基本はHibernate
+> MyBatisは標準対応していない (1.3以降ならサポートしている?)
+> Bootiful SQL Templateというのがよいらしい?
+
+- Lombokって何?
+getter, setterを書かなくてもよくなるやつ
+
+/* Maven関連 */
+- 以下からダウンロード
+http://maven.apache.org/
+- 解凍
+- 環境変数「Path」にbinまでのパスを追加する
+- 空プロジェクト作成
+- 以下のコマンドを実行すると-DartifactIdに指定したディレクトリ名でプロジェクトが作成される
+> mvn -B archetype:generate -DgroupId=edu.self -DartifactId=my_first_spring_boot -Dversion=1.0.0-SNAPSHOT -DarchetypeArtifactId=maven-archetype-quickstart
+> cd my_first_spring_boot/
+オプションの意味
+-B : バッチモード(対話式じゃなくなる)
+-DgroupId= : プロジェクトの識別子 (Javaのパッケージを指定する)
+-DartifactId= : JarとかWarのファイル名
+-Dversion= : バージョン
+-DarchetypeArtifactId= : プロジェクトのテンプレートを指定する
+
+/* Eclipse関連 */
+- 保存時自動アクション設定
+Window -> Preferences -> Java -> Editor -> Save Actions
+- importの自動生成
+ctrl + shift + o
+
+/* sublimeText3関連 */
+- ファイル検索
+ctrl + p
+- grep
+ctrl + alt + f
+
+/* windowsでcURLコマンド */
+- JSON形式でPOSTリクエスト
+シングルクォートをダブルクォートにする
+ダブルクォート内のダブルクォートは\でエスケープする
+例えば、「curl http://localhost:8080/api/bookmarks -v -X POST -H 'Content-Type:application/json' -d '{"name":"Google", "url":"http://google.com"}'」は、
+「curl http://localhost:8080/api/bookmarks -v -X POST -H "Content-Type:application/json" -d "{\"name\":\"Google\", \"url\":\"http://google.com\"}"」になる
+
+/* 知りたいこと */
+- DB周り
+> 接続設定
+> JPA (Hibernate?)
+> トランザクション周り
+
